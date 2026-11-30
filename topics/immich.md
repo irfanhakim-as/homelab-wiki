@@ -491,12 +491,13 @@ This details some recommended configuration options for an Immich setup:
         name: <route-name>
       timeout:
         http:
-          requestTimeout: 1800s
+          requestTimeout: 0s
+          streamIdleTimeout: 1800s
         tcp:
           connectTimeout: 600s
     ```
 
-    This should help resolve some issues with uploading large files to the Immich server through its public domain. The Gateway does not limit the size of request bodies, so no equivalent of the `proxy-body-size` annotation is needed.
+    This should help resolve some issues with uploading large files to the Immich server through its public domain. Keep all of these timeouts in the policy, as it takes the place of any `BackendTrafficPolicy` on the `Gateway` for this route. The Gateway does not limit the size of request bodies, so no equivalent of the `proxy-body-size` annotation is needed.
 
     **(Deprecated)** If you still use Ingress NGINX, include the following annotations in the metadata of the Ingress resource:
 
